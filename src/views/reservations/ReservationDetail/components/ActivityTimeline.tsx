@@ -103,7 +103,7 @@ const ActivityTimeline = ({
                             )}
                         </div>
                         <div className="text-sm text-gray-500 dark:text-gray-400">
-                            {act.time ? formatDateTime(act.time) : 'Pending'}
+                            {act.time ? formatDateTime(act.time) : '-'}
                         </div>
                     </Timeline.Item>
                 ))}
@@ -114,13 +114,12 @@ const ActivityTimeline = ({
                     <span className="font-medium text-gray-500 dark:text-gray-400 uppercase">
                         Current Status:
                     </span>
-                    <span className={`font-semibold capitalize px-2 py-0.5 rounded-full ${
-                        status === 'completed'
-                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
-                            : status === 'cancelled' || status === 'terminated'
+                    <span className={`font-semibold capitalize px-2 py-0.5 rounded-full ${status === 'completed'
+                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
+                        : status === 'cancelled' || status === 'terminated'
                             ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
                             : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                    }`}>
+                        }`}>
                         {status}
                     </span>
                 </div>
