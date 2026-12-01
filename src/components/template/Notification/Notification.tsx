@@ -203,22 +203,22 @@ const _Notification = ({ className }: { className?: string }) => {
                     className={className}
                 />
             }
-            menuClass="min-w-[340px] md:min-w-[380px] !p-0 overflow-hidden rounded-2xl shadow-2xl border border-gray-200/60 dark:border-gray-700/60"
+            menuClass="p-0 w-[calc(100vw-16px)] max-w-[340px] md:max-w-[380px] overflow-hidden rounded-2xl shadow-2xl border border-gray-200/60 dark:border-gray-700/60"
             placement={larger.md ? 'bottom-end' : 'bottom'}
             onOpen={onNotificationOpen}
         >
             <div className="px-5 pt-5 pb-4 bg-gradient-to-br from-[#2a0a10] via-primary-deep to-primary">
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm">
+                    <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex items-center justify-center w-9 h-9 shrink-0 rounded-xl bg-white/20 backdrop-blur-sm">
                             <HiOutlineBell className="text-white text-xl" />
                         </div>
-                        <div>
-                            <h6 className="text-white font-semibold text-base leading-tight">
+                        <div className="min-w-0">
+                            <h6 className="text-white font-semibold text-base leading-tight truncate">
                                 Notifications
                             </h6>
                             {unreadCount > 0 && (
-                                <p className="text-white/75 text-xs mt-0.5">
+                                <p className="text-white/75 text-xs mt-0.5 truncate">
                                     {unreadCount} unread message
                                     {unreadCount > 1 ? 's' : ''}
                                 </p>
@@ -228,7 +228,7 @@ const _Notification = ({ className }: { className?: string }) => {
                     {notificationList.length > 0 && (
                         <button
                             title="Mark all as read"
-                            className="flex items-center gap-1.5 text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-all duration-200 px-3 py-1.5 rounded-lg backdrop-blur-sm cursor-pointer border-0"
+                            className="flex items-center gap-1.5 shrink-0 whitespace-nowrap text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-all duration-200 px-3 py-1.5 rounded-lg backdrop-blur-sm cursor-pointer border-0"
                             onClick={onMarkAllAsRead}
                         >
                             <HiOutlineMailOpen className="text-sm" />
